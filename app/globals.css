@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(80deg, #f8fafc 80%, #cfe6f7 100%);
+  color: #1f2937;
+  overflow-x: hidden;
+  position: relative;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  z-index: -1;
+  height: 52rem;
+  width: 52rem;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: rgba(0, 150, 255, 0.26);
+  filter: blur(518.5px);
+  pointer-events: none;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+@keyframes card-drift {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(1.04);
+  }
+}
+
+.card-drift {
+  animation: card-drift 3s ease-in-out infinite;
+  transform-origin: bottom;
+}
